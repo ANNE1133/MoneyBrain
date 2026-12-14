@@ -46,6 +46,13 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
 .planning { margin: 0 0 20px; }
 .planning > h2, .year-summary > h2 { font: 600 22px var(--font-display); margin: 0 0 6px; }
 .section-intro { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.timeline-reference { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.today-label { color: var(--muted); font-size: 13px; margin: 0; }
+.today-label strong { color: var(--fg); }
+.age-field { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 13px; }
+.age-field input { width: 88px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--fg); font: 14px var(--font-body); }
+.age-field input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.target-date { display: block; color: var(--accent); font: 500 12px var(--font-body); margin-top: 2px; }
 .plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .plan-period { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .plan-period h3 { font: 600 16px var(--font-display); margin: 0; }
@@ -126,9 +133,17 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
   <section class="planning" id="life-plan" aria-labelledby="plan-heading">
     <h2 id="plan-heading">ภาพชีวิตที่อยากไปให้ถึง</h2>
     <p class="section-intro">เขียนเป้าหมายให้เห็นภาพและชัดเจน เริ่มจากเป้าหมายปีนี้ แล้วมองต่อไปข้างหน้า เป้าหมายของคุณจะใช้เชื่อมกับสิ่งที่จะทำและสิ่งที่จะงด</p>
+    <div class="timeline-reference">
+      <p class="today-label">เริ่มนับจากวันนี้: <strong id="today-date"></strong></p>
+      <label class="age-field" for="current-age">อายุปัจจุบัน
+        <input id="current-age" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="เช่น 30" aria-describedby="age-hint">
+        ปี
+      </label>
+      <span class="today-label" id="age-hint">กรอกอายุเพื่อดูอายุ ณ วันครบกำหนดของแต่ละเป้าหมาย</span>
+    </div>
     <div class="plan-grid">
       <section class="plan-period" aria-labelledby="plan-1-heading">
-        <h3 id="plan-1-heading">1 ปี</h3>
+        <h3 id="plan-1-heading">1 ปี<span class="target-date" id="target-date-1"></span></h3>
         <p class="plan-kind">ระยะสั้น · สิ่งที่อยากให้เกิดขึ้นในปีนี้</p>
         <form class="goal-form" data-horizon="1">
           <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีเงินสำรอง 6 เดือน" aria-label="เป้าหมายใน 1 ปี" required>
@@ -137,7 +152,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         <div class="goal-list" id="goals-1" aria-live="polite"></div>
       </section>
       <section class="plan-period" aria-labelledby="plan-3-heading">
-        <h3 id="plan-3-heading">3 ปี</h3>
+        <h3 id="plan-3-heading">3 ปี<span class="target-date" id="target-date-3"></span></h3>
         <p class="plan-kind">ระยะกลาง · สิ่งที่กำลังสร้างให้เป็นจริง</p>
         <form class="goal-form" data-horizon="3">
           <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีทักษะใหม่ที่ใช้เพิ่มรายได้" aria-label="เป้าหมายใน 3 ปี" required>
@@ -146,7 +161,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         <div class="goal-list" id="goals-3" aria-live="polite"></div>
       </section>
       <section class="plan-period" aria-labelledby="plan-5-heading">
-        <h3 id="plan-5-heading">5 ปี</h3>
+        <h3 id="plan-5-heading">5 ปี<span class="target-date" id="target-date-5"></span></h3>
         <p class="plan-kind">ระยะยาว · ชีวิตที่อยากออกแบบ</p>
         <form class="goal-form" data-horizon="5">
           <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีอิสระเลือกงานที่รัก" aria-label="เป้าหมายใน 5 ปี" required>
@@ -155,7 +170,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         <div class="goal-list" id="goals-5" aria-live="polite"></div>
       </section>
       <section class="plan-period" aria-labelledby="plan-10-heading">
-        <h3 id="plan-10-heading">10 ปี</h3>
+        <h3 id="plan-10-heading">10 ปี<span class="target-date" id="target-date-10"></span></h3>
         <p class="plan-kind">ระยะยาว · ภาพใหญ่ของชีวิต</p>
         <form class="goal-form" data-horizon="10">
           <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีชีวิตที่มั่นคงและสมดุล" aria-label="เป้าหมายใน 10 ปี" required>
@@ -217,6 +232,13 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
 (function () {
   var storageKey = "moneybrain:decision-to-success:v3";
   var goalsStorageKey = "moneybrain:decision-to-success:goals:v1";
+  var ageStorageKey = "moneybrain:decision-to-success:current-age:v1";
+  var dateFormatter = new Intl.DateTimeFormat("th-TH", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    calendar: "gregory"
+  });
   var periods = [
     { years: "1", label: "1 ปี" },
     { years: "3", label: "3 ปี" },
@@ -303,17 +325,72 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
     }
   }
 
+  function currentAge() {
+    var value = document.getElementById("current-age").value;
+    if (value === "") return null;
+    var age = Number(value);
+    return Number.isInteger(age) && age >= 0 && age <= 120 ? age : null;
+  }
+
+  function loadAge() {
+    try {
+      var saved = localStorage.getItem(ageStorageKey);
+      if (saved === null) return;
+      var age = Number(saved);
+      if (!Number.isInteger(age) || age < 0 || age > 120) {
+        throw new Error("Saved current age has an invalid format.");
+      }
+      document.getElementById("current-age").value = String(age);
+    } catch (error) {
+      showStorageError("Unable to load MoneyBrain current age.", error);
+    }
+  }
+
+  function saveAge() {
+    var input = document.getElementById("current-age");
+    var age = currentAge();
+    var hint = document.getElementById("age-hint");
+    if (input.value !== "" && age === null) {
+      hint.textContent = "กรุณากรอกอายุเป็นจำนวนเต็มระหว่าง 0–120 ปี";
+      renderGoalPlanning();
+      return;
+    }
+    hint.textContent = "กรอกอายุเพื่อดูอายุ ณ วันครบกำหนดของแต่ละเป้าหมาย";
+    try {
+      if (age === null) localStorage.removeItem(ageStorageKey);
+      else localStorage.setItem(ageStorageKey, String(age));
+    } catch (error) {
+      showStorageError("Unable to save MoneyBrain current age.", error);
+    }
+    renderGoalPlanning();
+  }
+
   function goalForId(id) {
     return goals.find(function (goal) { return goal.id === id; });
   }
 
   function periodLabel(years) {
     var period = periods.find(function (item) { return item.years === String(years); });
-    return period ? period.label : years + " ปี";
+    var label = period ? period.label : years + " ปี";
+    var age = currentAge();
+    var ageLabel = age === null ? "" : " · อายุ " + (age + Number(years)) + " ปี";
+    return label + " · " + dateFormatter.format(targetDate(years)) + ageLabel;
+  }
+
+  function targetDate(years) {
+    var date = new Date();
+    date.setFullYear(date.getFullYear() + Number(years));
+    return date;
   }
 
   function renderGoalPlanning() {
+    var today = new Date();
+    document.getElementById("today-date").textContent = dateFormatter.format(today);
     periods.forEach(function (period) {
+      var targetAge = currentAge();
+      var ageLabel = targetAge === null ? "" : " · อายุ " + (targetAge + Number(period.years)) + " ปี";
+      document.getElementById("target-date-" + period.years).textContent =
+        "ครบ " + dateFormatter.format(targetDate(period.years)) + ageLabel;
       var list = document.getElementById("goals-" + period.years);
       list.replaceChildren();
       var periodGoals = goals.filter(function (goal) { return goal.horizon === period.years; });
@@ -548,8 +625,10 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
     updatePreview(form);
   });
 
+  document.getElementById("current-age").addEventListener("input", saveAge);
   cards = loadCards();
   goals = loadGoals();
+  loadAge();
   renderGoalPlanning();
   render();
 })();
