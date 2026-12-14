@@ -5,7 +5,6 @@ import {
   getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
-  signInWithRedirect,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
@@ -99,6 +98,12 @@ function getErrorMessage(error) {
   }
   if (error && error.code === "auth/popup-closed-by-user") {
     return "ปิดหน้าต่าง Google sign-in ก่อนเข้าสู่ระบบเสร็จ";
+  }
+  if (error && error.code === "auth/popup-blocked") {
+    return "เบราว์เซอร์บล็อกหน้าต่างเข้าสู่ระบบ ลองเปิดเว็บใน Safari หรือ Chrome โดยตรง แทนเบราว์เซอร์ในแอปอื่น";
+  }
+  if (error && error.code === "auth/operation-not-supported-in-this-environment") {
+    return "เบราว์เซอร์นี้ไม่รองรับ Google sign-in ลองเปิดเว็บใน Safari หรือ Chrome โดยตรง";
   }
   if (error && error.code === "permission-denied") {
     return "เข้าสู่ระบบแล้ว แต่ Firestore ปฏิเสธการซิงก์ ตรวจสอบ Firestore Security Rules";
@@ -313,21 +318,22 @@ function renderSignedOut(message) {
     "เข้าสู่ระบบเพื่อซิงก์ข้อมูล MoneyBrain ข้ามอุปกรณ์" :
     "ยังไม่ได้ตั้งค่า Firebase; ตอนนี้ข้อมูลยังบันทึกในเบราว์เซอร์นี้เท่านั้น"));
 }
-
 signInButton.addEventListener("click", async function () {
   if (!auth) return;
   signInButton.disabled = true;
   showStatus("กำลังเปิด Google sign-in…");
+
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
   try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      await signInWithRedirect(auth, provider);
-    } else {
-      await signInWithPopup(auth, provider);
-    }
+    await signInWithPopup(auth, provider);
   } catch (error) {
-    showError(getErrorMessage(error), error);
+    if (error.code === "auth/popup-closed-by-user" || error.code === "auth/cancelled-popup-request") {
+      showStatus("ยกเลิกการเข้าสู่ระบบ");
+    } else {
+      showError(getErrorMessage(error), error);
+    }
     signInButton.disabled = false;
   }
 });
