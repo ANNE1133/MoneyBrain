@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsData(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function allowedStorageKey(key) {
+      return key in [
+        "moneybrain:dca-annual-boost:v1",
+        "moneybrain:decision-to-success:v3",
+        "moneybrain:decision-to-success:goals:v1",
+        "moneybrain:decision-to-success:current-age:v1",
+        "moneybrain:check-port:v2",
+        "moneybrain:check-income:v2",
+        "moneybrain:random-meal:v1"
+      ];
+    }
+
+    match /users/{userId}/appData/{key} {
+      allow read, delete: if ownsData(userId) && allowedStorageKey(key);
+      allow create, update: if ownsData(userId)
+        && allowedStorageKey(key)
+        && request.resource.data.keys().hasOnly(["value"])
+        && request.resource.data.keys().hasAll(["value"])
+        && request.resource.data.value is string
+        && request.resource.data.value.size() <= 500000;
+    }
+  }
+}
