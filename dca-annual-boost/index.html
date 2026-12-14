@@ -101,6 +101,18 @@ tbody tr:last-child td { font-weight: 600; border-bottom: 0; }
 .note { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; max-width: 70ch; }
 .err { color: #b3261e; font-size: 12.5px; min-height: 0; }
 .storage-warning { color: #b3261e; font-size: 12.5px; margin: 8px 0 0; }
+.wallpaper-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.wallpaper-tools .field { margin-bottom: 12px; }
+.wallpaper-color { width: 100%; height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.wallpaper-preview { display: flex; justify-content: center; align-items: center; min-height: 180px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: repeating-conic-gradient(var(--bg) 0% 25%, var(--surface) 0% 50%) 50% / 20px 20px; }
+.wallpaper-preview canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 520px; object-fit: contain; }
+.wallpaper-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.button { border: 0; border-radius: 8px; padding: 11px 16px; background: var(--accent); color: #fff; font: 600 14px var(--font-body); cursor: pointer; }
+.button:hover:not(:disabled) { filter: brightness(.94); }
+.button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+.wallpaper-error { color: #b3261e; font-size: 12.5px; min-height: 0; margin: 0; }
+@media (max-width: 520px) { .wallpaper-tools { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) { .stat .v { transition: opacity .15s; } }
 
 .about { margin-top: 28px; }
@@ -193,6 +205,39 @@ img { max-width: 100%; }
     </div>
   </div>
 
+  <section class="panel about" aria-labelledby="wallpaper-h">
+    <h2 id="wallpaper-h">สร้างวอลเปเปอร์เป้าหมาย DCA</h2>
+    <p class="note">ปรับแต่งวอลเปเปอร์สำหรับโทรศัพท์หรือแล็ปท็อป โดยเน้นเงิน DCA ต่อเดือนในปีที่ 1 และแสดงความคืบหน้าเป้าหมายจากสินทรัพย์ปัจจุบันเป็นข้อมูลรอง</p>
+    <div class="wallpaper-tools">
+      <div class="field">
+        <label for="wallpaperGoal">มูลค่าเป้าหมาย</label>
+        <div class="input"><input id="wallpaperGoal" type="number" inputmode="decimal" min="1" step="10000" value="3000000"><span class="unit">บาท</span></div>
+      </div>
+      <div class="field">
+        <label for="wallpaperAssets">สินทรัพย์รวมปัจจุบัน</label>
+        <div class="input"><input id="wallpaperAssets" type="number" inputmode="decimal" min="0" step="10000" value="0"><span class="unit">บาท</span></div>
+      </div>
+      <div class="field">
+        <label for="wallpaperDevice">ขนาดวอลเปเปอร์</label>
+        <div class="input"><select id="wallpaperDevice" class="input-select" aria-label="เลือกขนาดวอลเปเปอร์" style="flex:1; min-width:0; border:0; background:transparent; color:var(--fg); font:500 15px var(--font-body); padding:11px 12px; outline:none">
+          <option value="phone">โทรศัพท์ · 1080 × 1920</option>
+          <option value="laptop">แล็ปท็อป · 1920 × 1080</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="wallpaperColor">สีเน้น</label>
+        <input class="wallpaper-color" id="wallpaperColor" type="color" value="#56856f" aria-label="เลือกสีเน้นของวอลเปเปอร์">
+      </div>
+    </div>
+    <div class="wallpaper-preview">
+      <canvas id="wallpaperCanvas" width="1080" height="1920" role="img" aria-label="ตัวอย่างวอลเปเปอร์เป้าหมาย DCA"></canvas>
+    </div>
+    <div class="wallpaper-actions">
+      <button class="button" id="downloadWallpaper" type="button" disabled>ดาวน์โหลดวอลเปเปอร์ PNG</button>
+      <p class="wallpaper-error" id="wallpaperError" role="status"></p>
+    </div>
+  </section>
+
   <section class="panel about" aria-labelledby="about-h">
     <h2 id="about-h">DCA แบบ Annual Boost คืออะไร</h2>
     <p>DCA (Dollar-Cost Averaging) คือการลงทุนด้วยเงินจำนวนเท่ากันทุกเดือนอย่างสม่ำเสมอ โดยไม่พยายามจับจังหวะตลาด ส่วน Annual Boost คือการเพิ่มเงิน DCA ต่อเดือนขึ้นเป็นเปอร์เซ็นต์คงที่ทุกปี ให้สอดคล้องกับรายได้ที่โตขึ้น เช่น เริ่มที่ 10,000 บาทต่อเดือน เพิ่มปีละ 10% ปีที่ 2 จะลง 11,000 บาท และปีที่ 3 จะลง 12,100 บาท</p>
@@ -205,6 +250,7 @@ img { max-width: 100%; }
       <li>Annual Boost: เปอร์เซ็นต์ที่เพิ่มเงิน DCA ทุกต้นปี</li>
       <li>เงิน DCA สูงสุดต่อเดือน: เมื่อ DCA ถึงค่านี้จะหยุด Boost และลงเท่าเดิมไปจนครบกำหนด เว้นว่างหรือใส่ 0 คือไม่จำกัด</li>
       <li>ผลตอบแทนคาดหวัง: ค่าสมมติต่อปี คำนวณทบต้นรายเดือน ปรับเป็น 0 เพื่อดูเฉพาะเงินที่ลงทุนเอง</li>
+      <li>วอลเปเปอร์: แสดงเงิน DCA ต่อเดือนในปีที่ 1 และคำนวณความคืบหน้าจากสินทรัพย์รวมปัจจุบันเทียบกับเป้าหมาย</li>
     </ul>
 
     <h3>ทำไมต้องตั้งเพดาน DCA สูงสุด</h3>
@@ -306,10 +352,10 @@ img { max-width: 100%; }
     var ret = readNum("ret", 0) / 100;
     var cap = readNum("cap", 0);
     var err = $("err");
-    if (years < 1 || years > 60) { err.textContent = "ระยะเวลาต้องอยู่ระหว่าง 1 ถึง 60 ปี"; return; }
-    if (principal < 0 || dca0 < 0 || boost < 0 || ret < 0) { err.textContent = "ค่าที่กรอกต้องไม่ติดลบ"; return; }
-    if (cap < 0) { err.textContent = "ค่าที่กรอกต้องไม่ติดลบ"; return; }
-    if (cap > 0 && cap < dca0) { err.textContent = "เงิน DCA สูงสุดต้องไม่ต่ำกว่าเงิน DCA เริ่มต้น"; return; }
+    if (years < 1 || years > 60) { err.textContent = "ระยะเวลาต้องอยู่ระหว่าง 1 ถึง 60 ปี"; $("downloadWallpaper").disabled = true; return; }
+    if (principal < 0 || dca0 < 0 || boost < 0 || ret < 0) { err.textContent = "ค่าที่กรอกต้องไม่ติดลบ"; $("downloadWallpaper").disabled = true; return; }
+    if (cap < 0) { err.textContent = "ค่าที่กรอกต้องไม่ติดลบ"; $("downloadWallpaper").disabled = true; return; }
+    if (cap > 0 && cap < dca0) { err.textContent = "เงิน DCA สูงสุดต้องไม่ต่ำกว่าเงิน DCA เริ่มต้น"; $("downloadWallpaper").disabled = true; return; }
     err.textContent = "";
 
     data = simulate(years, principal, dca0, boost, ret, cap);
@@ -331,6 +377,112 @@ img { max-width: 100%; }
 
     drawChart();
     showReadout(data.length - 1);
+    renderWallpaper();
+  }
+
+  function renderWallpaper() {
+    var canvas = $("wallpaperCanvas");
+    var ctx = canvas.getContext("2d");
+    var goal = readNum("wallpaperGoal", 0);
+    var assets = readNum("wallpaperAssets", 0);
+    var error = $("wallpaperError");
+    if (!ctx) {
+      error.textContent = "เบราว์เซอร์นี้ไม่รองรับการสร้างวอลเปเปอร์";
+      $("downloadWallpaper").disabled = true;
+      return;
+    }
+    if (!(goal > 0) || !isFinite(goal) || assets < 0 || !isFinite(assets)) {
+      error.textContent = "กรุณากรอกเป้าหมายมากกว่า 0 บาท และสินทรัพย์ปัจจุบันไม่ติดลบ";
+      $("downloadWallpaper").disabled = true;
+      return;
+    }
+    error.textContent = "";
+    $("downloadWallpaper").disabled = false;
+
+    var phone = $("wallpaperDevice").value === "phone";
+    canvas.width = phone ? 1080 : 1920;
+    canvas.height = phone ? 1920 : 1080;
+    var w = canvas.width, h = canvas.height, pad = Math.round(Math.min(w, h) * 0.30);
+    var yearOne = data[1];
+    var percent = assets / goal * 100;
+    var accent = $("wallpaperColor").value;
+    var ratio = Math.min(percent / 100, 1);
+    var font = "'Bai Jamjuree', 'IBM Plex Sans Thai', system-ui, sans-serif";
+    ctx.fillStyle = "#111719";
+    ctx.fillRect(0, 0, w, h);
+
+    var cardX = pad, cardY = h * 0.24, cardW = w - pad * 2, cardH = h * 0.56;
+    ctx.shadowColor = "rgba(0, 0, 0, .28)";
+    ctx.shadowBlur = 32;
+    ctx.fillStyle = "#1d2528";
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 42);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+
+    var centerX, centerY, radius;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#a6b2ae";
+    ctx.font = "500 " + Math.round(Math.min(w, h) * 0.035) + "px " + font;
+
+    if (phone) {
+      ctx.fillText("แผนรายเดือน", w / 2, h * 0.31);
+      ctx.fillStyle = "#f1f4f2";
+      ctx.font = "600 " + Math.round(w * 0.085) + "px " + font;
+      ctx.fillText(money(yearOne.dca), w / 2, h * 0.4, cardW - pad);
+      centerX = w / 2;
+      centerY = h * 0.65;
+      radius = w * 0.145;
+    } else {
+      ctx.fillText("แผนรายเดือน", w * 0.34, h * 0.4);
+      ctx.fillStyle = "#f1f4f2";
+      ctx.font = "600 " + Math.round(h * 0.09) + "px " + font;
+      ctx.fillText(money(yearOne.dca), w * 0.34, h * 0.53, w * 0.42);
+      centerX = w * 0.7;
+      centerY = h * 0.5;
+      radius = h * 0.16;
+    }
+
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(241, 244, 242, .12)";
+    ctx.lineWidth = Math.max(12, radius * 0.12);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = Math.max(12, radius * 0.12);
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.fillStyle = "#f1f4f2";
+    ctx.font = "600 " + Math.round(radius * 0.52) + "px " + font;
+    ctx.fillText(Math.round(percent) + "%", centerX, centerY, radius * 1.6);
+    ctx.textBaseline = "alphabetic";
+    canvas.setAttribute("aria-label", "ตัวอย่างวอลเปเปอร์: DCA " + money(yearOne.dca) + " ต่อเดือน ความคืบหน้าเป้าหมาย " + Math.round(percent) + " เปอร์เซ็นต์");
+  }
+
+  function downloadWallpaper() {
+    var canvas = $("wallpaperCanvas");
+    var error = $("wallpaperError");
+    try {
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          error.textContent = "สร้างไฟล์วอลเปเปอร์ไม่สำเร็จ กรุณาลองอีกครั้ง";
+          return;
+        }
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "moneybrain-dca-" + $("wallpaperDevice").value + ".png";
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }, "image/png");
+    } catch (downloadError) {
+      console.error("Unable to create MoneyBrain DCA wallpaper.", downloadError);
+      error.textContent = "ดาวน์โหลดวอลเปเปอร์ไม่สำเร็จ กรุณาลองอีกครั้ง";
+    }
   }
 
   function drawChart() {
@@ -405,7 +557,15 @@ img { max-width: 100%; }
       render();
     });
   });
+  ["wallpaperGoal", "wallpaperAssets", "wallpaperDevice", "wallpaperColor"].forEach(function (id) {
+    $(id).addEventListener("input", renderWallpaper);
+    $(id).addEventListener("change", renderWallpaper);
+  });
+  $("downloadWallpaper").addEventListener("click", downloadWallpaper);
   render();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderWallpaper);
+  }
 })();
 </script>
 </body>

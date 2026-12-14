@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decision-to-Success | วางแผนสิ่งที่จะทำและไม่ทำ | MoneyBrain</title>
+<meta name="description" content="บันทึกการตัดสินใจว่าจะทำหรือไม่ทำอะไร แยกตามแผนปีนี้และ 5 ปี เพื่อโฟกัสสิ่งสำคัญ">
+<link rel="canonical" href="https://anne1133.github.io/MoneyBrain/Decision-to-Success/">
+<meta name="theme-color" content="#0b6b5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef2f3; --surface: #fff; --fg: #12262b; --muted: #5d7279; --line: #d3dde0;
+  --accent: #0b6b5c; --accent-soft: #d9efe9; --stop: #a64b40; --stop-soft: #f8e9e6;
+  --font-display: "Bai Jamjuree", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a1e; --surface: #142529; --fg: #e4eef0; --muted: #8fa8af; --line: #284046;
+    --accent: #3fc2a8; --accent-soft: #163c37; --stop: #ff9587; --stop-soft: #3a2524;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a1e; --surface: #142529; --fg: #e4eef0; --muted: #8fa8af; --line: #284046;
+  --accent: #3fc2a8; --accent-soft: #163c37; --stop: #ff9587; --stop-soft: #3a2524;
+  color-scheme: dark;
+}
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body);
+  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+}
+[hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.back { display: inline-block; margin-bottom: 20px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .04em; margin: 0 0 8px; }
+h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px; text-wrap: balance; }
+.intro { color: var(--muted); margin: 0 0 24px; max-width: 65ch; }
+.storage-message { color: var(--stop); background: var(--stop-soft); border-radius: 8px; padding: 10px 12px; margin: 0 0 18px; }
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.lane { min-width: 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.lane-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.lane-heading h2 { font: 600 21px var(--font-display); margin: 0; }
+.lane-heading .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.lane-no .mark { color: var(--stop); background: var(--stop-soft); }
+.count { margin-left: auto; color: var(--muted); font-size: 13px; }
+.lane-description { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.add-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, auto); gap: 8px; align-items: stretch; margin-bottom: 16px; }
+.add-form input, .add-form select {
+  min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px;
+  background: var(--bg); color: var(--fg); font: 14px var(--font-body);
+}
+.add-form [name="decision"], .add-form [name="success"], .lane-yes .add-button { grid-column: 1 / -1; }
+.add-form input:focus, .add-form select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.lane-no .add-form input:focus, .lane-no .add-form select:focus { outline-color: var(--stop-soft); border-color: var(--stop); }
+.add-button { border: 0; border-radius: 8px; padding: 9px 13px; background: var(--accent); color: #fff; font: 600 14px var(--font-body); cursor: pointer; white-space: nowrap; }
+.lane-no .add-button { background: var(--stop); }
+.add-button:hover { filter: brightness(.94); }
+.add-button:focus-visible, .remove-button:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cards { display: grid; gap: 10px; }
+.decision-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+.decision-text { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.decision-success { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.horizon { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; }
+.lane-no .horizon { background: var(--stop-soft); color: var(--stop); }
+.remove-button { flex: 0 0 auto; border: 0; border-radius: 6px; padding: 4px 8px; background: transparent; color: var(--muted); font: 13px var(--font-body); cursor: pointer; }
+.remove-button:hover { background: var(--surface); color: var(--stop); }
+.empty { color: var(--muted); font-size: 13px; text-align: center; border: 1px dashed var(--line); border-radius: 9px; padding: 18px 12px; margin: 0; }
+.privacy { color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
+@media (max-width: 760px) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+  .lane { padding: 16px; }
+  .add-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .add-form [name="decision"], .add-form [name="success"], .lane-yes .add-button, .lane-no .add-button { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">&larr; MoneyBrain</a>
+  <p class="eyebrow">Decision-to-Success</p>
+  <h1>เลือกให้ชัด ว่าจะทำอะไรและไม่ทำอะไร</h1>
+  <p class="intro">สร้างกิจวัตรที่ตั้งใจทำทุกวันหรือทุกสัปดาห์ และระบุสิ่งที่เลือกจะไม่ทำเพื่อความสำเร็จที่ต้องการ พร้อมกำหนดกรอบเวลาปีนี้หรือ 5 ปี</p>
+  <p class="storage-message" id="storageMessage" role="status" hidden></p>
+
+  <div class="board">
+    <section class="lane lane-yes" aria-labelledby="do-heading">
+      <div class="lane-heading">
+        <span class="mark" aria-hidden="true">✓</span>
+        <h2 id="do-heading">จะทำ</h2>
+        <span class="count" id="do-count"></span>
+      </div>
+      <p class="lane-description">สิ่งที่ลงมือทำเป็นประจำทุกวันหรือทุกสัปดาห์</p>
+      <form class="add-form" data-lane="do">
+        <input name="decision" type="text" maxlength="160" placeholder="เช่น อ่านหนังสือ 20 นาที" aria-label="สิ่งที่ตั้งใจจะทำ" required>
+        <select name="cadence" aria-label="ความถี่ของสิ่งที่จะทำ">
+          <option value="daily">ทุกวัน</option>
+          <option value="weekly">ทุกสัปดาห์</option>
+        </select>
+        <select name="horizon" aria-label="ช่วงเวลาของสิ่งที่จะทำ">
+          <option value="this-year">ปีนี้</option>
+          <option value="five-years">5 ปี</option>
+        </select>
+        <button class="add-button" type="submit">เพิ่มการ์ด</button>
+      </form>
+      <div class="cards" id="do-cards" aria-live="polite"></div>
+    </section>
+
+    <section class="lane lane-no" aria-labelledby="dont-heading">
+      <div class="lane-heading">
+        <span class="mark" aria-hidden="true">×</span>
+        <h2 id="dont-heading">จะไม่ทำ</h2>
+        <span class="count" id="dont-count"></span>
+      </div>
+      <p class="lane-description">สิ่งที่ตัดสินใจงด เพื่อไปให้ถึงความสำเร็จที่ต้องการ</p>
+      <form class="add-form" data-lane="dont">
+        <input name="decision" type="text" maxlength="160" placeholder="เช่น ไม่ไถมือถือก่อนนอน" aria-label="สิ่งที่ตั้งใจจะไม่ทำ" required>
+        <input name="success" type="text" maxlength="120" placeholder="เพื่อความสำเร็จที่ต้องการ เช่น สุขภาพดี" aria-label="ความสำเร็จที่ต้องการ" required>
+        <select name="horizon" aria-label="ช่วงเวลาของสิ่งที่จะไม่ทำ">
+          <option value="this-year">ปีนี้</option>
+          <option value="five-years">5 ปี</option>
+        </select>
+        <button class="add-button" type="submit">เพิ่มการ์ด</button>
+      </form>
+      <div class="cards" id="dont-cards" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="privacy">การ์ดจะถูกบันทึกไว้ในเบราว์เซอร์บนอุปกรณ์นี้เท่านั้น</p>
+</main>
+<script>
+(function () {
+  var storageKey = "moneybrain:decision-to-success:v2";
+  var cards = [];
+  var storageMessage = document.getElementById("storageMessage");
+
+  function showStorageError(message, error) {
+    console.error(message, error);
+    storageMessage.textContent = "ไม่สามารถบันทึกหรือโหลดการ์ดในเบราว์เซอร์นี้ได้ ข้อมูลอาจหายเมื่อปิดหน้า";
+    storageMessage.hidden = false;
+  }
+
+  function loadCards() {
+    var saved;
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch (error) {
+      showStorageError("Unable to load MoneyBrain decisions.", error);
+      return [];
+    }
+    if (saved === null) return [];
+
+    try {
+      var parsed = JSON.parse(saved);
+      var valid = Array.isArray(parsed) && parsed.every(function (card) {
+        return card && typeof card.id === "string" && typeof card.title === "string" &&
+          (card.horizon === "this-year" || card.horizon === "five-years") &&
+          (card.lane === "do" ? (card.cadence === "daily" || card.cadence === "weekly") :
+            card.lane === "dont" && typeof card.success === "string");
+      });
+      if (!valid) throw new Error("Saved decisions have an invalid format.");
+      return parsed;
+    } catch (error) {
+      showStorageError("Ignoring invalid saved MoneyBrain decisions.", error);
+      return [];
+    }
+  }
+
+  function saveCards() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(cards));
+    } catch (error) {
+      showStorageError("Unable to save MoneyBrain decisions.", error);
+    }
+  }
+
+  function render() {
+    ["do", "dont"].forEach(function (lane) {
+      var laneCards = cards.filter(function (card) { return card.lane === lane; });
+      var container = document.getElementById(lane + "-cards");
+      var count = document.getElementById(lane + "-count");
+      count.textContent = laneCards.length + " การ์ด";
+      container.replaceChildren();
+
+      if (laneCards.length === 0) {
+        var empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = lane === "do" ? "ยังไม่มีสิ่งที่ตั้งใจจะทำ เพิ่มการ์ดแรกของคุณได้เลย" : "ยังไม่มีสิ่งที่ตั้งใจจะไม่ทำ เพิ่มการ์ดแรกของคุณได้เลย";
+        container.appendChild(empty);
+        return;
+      }
+
+      laneCards.forEach(function (card) {
+        var article = document.createElement("article");
+        article.className = "decision-card";
+        var content = document.createElement("div");
+        content.className = "decision-text";
+        var title = document.createElement("div");
+        title.textContent = card.title;
+        content.appendChild(title);
+        if (lane === "dont") {
+          var success = document.createElement("span");
+          success.className = "decision-success";
+          success.textContent = "เพื่อ: " + card.success;
+          content.appendChild(success);
+        }
+        var badges = document.createElement("div");
+        badges.className = "badges";
+        var detail = document.createElement("span");
+        detail.className = "horizon";
+        detail.textContent = lane === "do" ?
+          (card.cadence === "daily" ? "ทุกวัน" : "ทุกสัปดาห์") :
+          (card.horizon === "this-year" ? "ปีนี้" : "5 ปี");
+        badges.appendChild(detail);
+        if (lane === "do") {
+          var horizon = document.createElement("span");
+          horizon.className = "horizon";
+          horizon.textContent = card.horizon === "this-year" ? "ปีนี้" : "5 ปี";
+          badges.appendChild(horizon);
+        }
+        content.appendChild(badges);
+
+        var remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.type = "button";
+        remove.textContent = "ลบ";
+        remove.setAttribute("aria-label", "ลบการตัดสินใจ: " + card.title);
+        remove.addEventListener("click", function () {
+          cards = cards.filter(function (item) { return item.id !== card.id; });
+          saveCards();
+          render();
+        });
+
+        article.append(content, remove);
+        container.appendChild(article);
+      });
+    });
+  }
+
+  document.querySelectorAll(".add-form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var titleInput = form.elements.decision;
+      var title = titleInput.value.trim();
+      if (!title) {
+        titleInput.focus();
+        return;
+      }
+      cards.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+        title: title,
+        lane: form.dataset.lane,
+        horizon: form.elements.horizon.value,
+        cadence: form.dataset.lane === "do" ? form.elements.cadence.value : "",
+        success: form.dataset.lane === "dont" ? form.elements.success.value.trim() : ""
+      });
+      saveCards();
+      form.reset();
+      render();
+      form.elements.decision.focus();
+    });
+  });
+
+  cards = loadCards();
+  render();
+})();
+</script>
+</body>
+</html>
