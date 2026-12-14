@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Decision-to-Success | วางแผนสิ่งที่จะทำและไม่ทำ | MoneyBrain</title>
-<meta name="description" content="บันทึกการตัดสินใจว่าจะทำหรือไม่ทำอะไร แยกตามแผนปีนี้และ 5 ปี เพื่อโฟกัสสิ่งสำคัญ">
+<meta name="description" content="วางแผนชีวิตระยะสั้น กลาง และยาวใน 1, 3, 5 และ 10 ปี แล้วเชื่อมเป้าหมายกับสิ่งที่จะทำและสิ่งที่จะงด">
 <link rel="canonical" href="https://anne1133.github.io/MoneyBrain/Decision-to-Success/">
 <meta name="theme-color" content="#0b6b5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +43,35 @@ body {
 h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px; text-wrap: balance; }
 .intro { color: var(--muted); margin: 0 0 24px; max-width: 65ch; }
 .storage-message { color: var(--stop); background: var(--stop-soft); border-radius: 8px; padding: 10px 12px; margin: 0 0 18px; }
+.planning { margin: 0 0 20px; }
+.planning > h2, .year-summary > h2 { font: 600 22px var(--font-display); margin: 0 0 6px; }
+.section-intro { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.plan-period { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.plan-period h3 { font: 600 16px var(--font-display); margin: 0; }
+.plan-kind { color: var(--muted); font-size: 12px; margin: 2px 0 12px; }
+.goal-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.goal-form input, .goal-select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+  background: var(--bg); color: var(--fg); font: 13px var(--font-body);
+}
+.goal-form input:focus, .goal-select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.goal-add { align-self: flex-start; }
+.goal-list { display: grid; gap: 7px; }
+.goal-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 8px; background: var(--bg); }
+.goal-card span { min-width: 0; overflow-wrap: anywhere; }
+.goal-empty { color: var(--muted); font-size: 12px; margin: 0; }
+.year-summary { padding: 18px 20px; margin: 0 0 20px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; }
+.year-summary > h2 { color: var(--fg); }
+.year-summary .section-intro { margin-bottom: 12px; }
+.summary-goals { display: grid; gap: 10px; }
+.summary-goal { padding: 12px 14px; border-radius: 9px; background: var(--surface); }
+.summary-goal h3 { font: 600 15px var(--font-display); margin: 0 0 8px; }
+.summary-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.summary-columns h4 { color: var(--muted); font-size: 12px; margin: 0 0 4px; }
+.summary-columns ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.summary-columns li + li { margin-top: 3px; }
+.summary-empty { color: var(--muted); margin: 0; }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .lane { min-width: 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .lane-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
@@ -56,31 +85,32 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
   min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px;
   background: var(--bg); color: var(--fg); font: 14px var(--font-body);
 }
-.add-form [name="decision"], .add-form [name="success"], .lane-yes .add-button { grid-column: 1 / -1; }
+.add-form [name="decision"], .add-form .preview-label, .add-form .sentence-preview, .add-form .add-button, .lane-no .goal-select { grid-column: 1 / -1; }
 .add-form input:focus, .add-form select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 .lane-no .add-form input:focus, .lane-no .add-form select:focus { outline-color: var(--stop-soft); border-color: var(--stop); }
 .add-button { border: 0; border-radius: 8px; padding: 9px 13px; background: var(--accent); color: #fff; font: 600 14px var(--font-body); cursor: pointer; white-space: nowrap; }
 .lane-no .add-button { background: var(--stop); }
 .add-button:hover { filter: brightness(.94); }
 .add-button:focus-visible, .remove-button:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.preview-label { color: var(--muted); font-size: 12px; margin: 0 0 4px; }
+.sentence-preview { grid-column: 1 / -1; min-height: 46px; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--fg); font-size: 14px; }
+.lane-no .sentence-preview { background: var(--stop-soft); }
 .cards { display: grid; gap: 10px; }
 .decision-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
-.decision-text { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.decision-success { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.horizon { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; }
-.lane-no .horizon { background: var(--stop-soft); color: var(--stop); }
+.decision-text { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 15px; font-weight: 500; }
 .remove-button { flex: 0 0 auto; border: 0; border-radius: 6px; padding: 4px 8px; background: transparent; color: var(--muted); font: 13px var(--font-body); cursor: pointer; }
 .remove-button:hover { background: var(--surface); color: var(--stop); }
 .empty { color: var(--muted); font-size: 13px; text-align: center; border: 1px dashed var(--line); border-radius: 9px; padding: 18px 12px; margin: 0; }
 .privacy { color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
 @media (max-width: 760px) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .board { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
+  .plan-grid, .summary-columns { grid-template-columns: minmax(0, 1fr); }
   .lane { padding: 16px; }
+  .year-summary { padding: 16px; }
   .add-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .add-form [name="decision"], .add-form [name="success"], .lane-yes .add-button, .lane-no .add-button { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
 </style>
@@ -90,8 +120,57 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
   <a class="back" href="../">&larr; MoneyBrain</a>
   <p class="eyebrow">Decision-to-Success</p>
   <h1>เลือกให้ชัด ว่าจะทำอะไรและไม่ทำอะไร</h1>
-  <p class="intro">สร้างกิจวัตรที่ตั้งใจทำทุกวันหรือทุกสัปดาห์ และระบุสิ่งที่เลือกจะไม่ทำเพื่อความสำเร็จที่ต้องการ พร้อมกำหนดกรอบเวลาปีนี้หรือ 5 ปี</p>
+  <p class="intro">เริ่มจากภาพชีวิตที่อยากเห็นใน 1, 3, 5 และ 10 ปี แล้วเลือกกิจวัตรที่จะพาไปถึงเป้าหมาย พร้อมสิ่งที่ตั้งใจงดเพื่อไม่ให้หลุดจากทาง</p>
   <p class="storage-message" id="storageMessage" role="status" hidden></p>
+
+  <section class="planning" id="life-plan" aria-labelledby="plan-heading">
+    <h2 id="plan-heading">ภาพชีวิตที่อยากไปให้ถึง</h2>
+    <p class="section-intro">เขียนเป้าหมายให้เห็นภาพและชัดเจน เริ่มจากเป้าหมายปีนี้ แล้วมองต่อไปข้างหน้า เป้าหมายของคุณจะใช้เชื่อมกับสิ่งที่จะทำและสิ่งที่จะงด</p>
+    <div class="plan-grid">
+      <section class="plan-period" aria-labelledby="plan-1-heading">
+        <h3 id="plan-1-heading">1 ปี</h3>
+        <p class="plan-kind">ระยะสั้น · สิ่งที่อยากให้เกิดขึ้นในปีนี้</p>
+        <form class="goal-form" data-horizon="1">
+          <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีเงินสำรอง 6 เดือน" aria-label="เป้าหมายใน 1 ปี" required>
+          <button class="add-button goal-add" type="submit">เพิ่มเป้าหมาย</button>
+        </form>
+        <div class="goal-list" id="goals-1" aria-live="polite"></div>
+      </section>
+      <section class="plan-period" aria-labelledby="plan-3-heading">
+        <h3 id="plan-3-heading">3 ปี</h3>
+        <p class="plan-kind">ระยะกลาง · สิ่งที่กำลังสร้างให้เป็นจริง</p>
+        <form class="goal-form" data-horizon="3">
+          <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีทักษะใหม่ที่ใช้เพิ่มรายได้" aria-label="เป้าหมายใน 3 ปี" required>
+          <button class="add-button goal-add" type="submit">เพิ่มเป้าหมาย</button>
+        </form>
+        <div class="goal-list" id="goals-3" aria-live="polite"></div>
+      </section>
+      <section class="plan-period" aria-labelledby="plan-5-heading">
+        <h3 id="plan-5-heading">5 ปี</h3>
+        <p class="plan-kind">ระยะยาว · ชีวิตที่อยากออกแบบ</p>
+        <form class="goal-form" data-horizon="5">
+          <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีอิสระเลือกงานที่รัก" aria-label="เป้าหมายใน 5 ปี" required>
+          <button class="add-button goal-add" type="submit">เพิ่มเป้าหมาย</button>
+        </form>
+        <div class="goal-list" id="goals-5" aria-live="polite"></div>
+      </section>
+      <section class="plan-period" aria-labelledby="plan-10-heading">
+        <h3 id="plan-10-heading">10 ปี</h3>
+        <p class="plan-kind">ระยะยาว · ภาพใหญ่ของชีวิต</p>
+        <form class="goal-form" data-horizon="10">
+          <input name="goal" type="text" maxlength="160" placeholder="เช่น ฉันมีชีวิตที่มั่นคงและสมดุล" aria-label="เป้าหมายใน 10 ปี" required>
+          <button class="add-button goal-add" type="submit">เพิ่มเป้าหมาย</button>
+        </form>
+        <div class="goal-list" id="goals-10" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="year-summary" aria-labelledby="year-summary-heading">
+    <h2 id="year-summary-heading">สรุปแผนปีนี้</h2>
+    <p class="section-intro">เป้าหมายระยะสั้นของคุณ พร้อมสิ่งที่ทำและสิ่งที่งดเพื่อไปให้ถึง</p>
+    <div class="summary-goals" id="year-summary" aria-live="polite"></div>
+  </section>
 
   <div class="board">
     <section class="lane lane-yes" aria-labelledby="do-heading">
@@ -107,10 +186,9 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
           <option value="daily">ทุกวัน</option>
           <option value="weekly">ทุกสัปดาห์</option>
         </select>
-        <select name="horizon" aria-label="ช่วงเวลาของสิ่งที่จะทำ">
-          <option value="this-year">ปีนี้</option>
-          <option value="five-years">5 ปี</option>
-        </select>
+        <select class="goal-select" name="goal" aria-label="เป้าหมายที่กิจวัตรนี้จะช่วยให้สำเร็จ" required></select>
+        <p class="preview-label">ตัวอย่างประโยค</p>
+        <p class="sentence-preview" id="do-preview" aria-live="polite"></p>
         <button class="add-button" type="submit">เพิ่มการ์ด</button>
       </form>
       <div class="cards" id="do-cards" aria-live="polite"></div>
@@ -124,12 +202,10 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
       </div>
       <p class="lane-description">สิ่งที่ตัดสินใจงด เพื่อไปให้ถึงความสำเร็จที่ต้องการ</p>
       <form class="add-form" data-lane="dont">
-        <input name="decision" type="text" maxlength="160" placeholder="เช่น ไม่ไถมือถือก่อนนอน" aria-label="สิ่งที่ตั้งใจจะไม่ทำ" required>
-        <input name="success" type="text" maxlength="120" placeholder="เพื่อความสำเร็จที่ต้องการ เช่น สุขภาพดี" aria-label="ความสำเร็จที่ต้องการ" required>
-        <select name="horizon" aria-label="ช่วงเวลาของสิ่งที่จะไม่ทำ">
-          <option value="this-year">ปีนี้</option>
-          <option value="five-years">5 ปี</option>
-        </select>
+        <input name="decision" type="text" maxlength="160" placeholder="เช่น ใช้มือถือก่อนนอน" aria-label="พฤติกรรมที่เลือกงด ไม่ต้องพิมพ์คำว่าไม่" required>
+        <select class="goal-select" name="goal" aria-label="เป้าหมายที่การงดนี้จะช่วยให้สำเร็จ" required></select>
+        <p class="preview-label">ตัวอย่างประโยค</p>
+        <p class="sentence-preview" id="dont-preview" aria-live="polite"></p>
         <button class="add-button" type="submit">เพิ่มการ์ด</button>
       </form>
       <div class="cards" id="dont-cards" aria-live="polite"></div>
@@ -139,13 +215,21 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
 </main>
 <script>
 (function () {
-  var storageKey = "moneybrain:decision-to-success:v2";
+  var storageKey = "moneybrain:decision-to-success:v3";
+  var goalsStorageKey = "moneybrain:decision-to-success:goals:v1";
+  var periods = [
+    { years: "1", label: "1 ปี" },
+    { years: "3", label: "3 ปี" },
+    { years: "5", label: "5 ปี" },
+    { years: "10", label: "10 ปี" }
+  ];
   var cards = [];
+  var goals = [];
   var storageMessage = document.getElementById("storageMessage");
 
   function showStorageError(message, error) {
     console.error(message, error);
-    storageMessage.textContent = "ไม่สามารถบันทึกหรือโหลดการ์ดในเบราว์เซอร์นี้ได้ ข้อมูลอาจหายเมื่อปิดหน้า";
+    storageMessage.textContent = "ไม่สามารถบันทึกหรือโหลดแผนในเบราว์เซอร์นี้ได้ ข้อมูลอาจหายเมื่อปิดหน้า";
     storageMessage.hidden = false;
   }
 
@@ -162,8 +246,12 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
     try {
       var parsed = JSON.parse(saved);
       var valid = Array.isArray(parsed) && parsed.every(function (card) {
-        return card && typeof card.id === "string" && typeof card.title === "string" &&
-          (card.horizon === "this-year" || card.horizon === "five-years") &&
+        if (!card || typeof card.id !== "string" || typeof card.title !== "string") return false;
+        if (typeof card.goalId === "string" && typeof card.goalText === "string") {
+          return periods.some(function (period) { return period.years === card.horizon; }) &&
+            (card.lane === "do" ? (card.cadence === "daily" || card.cadence === "weekly") : card.lane === "dont");
+        }
+        return (card.horizon === "this-year" || card.horizon === "five-years") &&
           (card.lane === "do" ? (card.cadence === "daily" || card.cadence === "weekly") :
             card.lane === "dont" && typeof card.success === "string");
       });
@@ -181,6 +269,186 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
     } catch (error) {
       showStorageError("Unable to save MoneyBrain decisions.", error);
     }
+  }
+
+  function loadGoals() {
+    var saved;
+    try {
+      saved = localStorage.getItem(goalsStorageKey);
+    } catch (error) {
+      showStorageError("Unable to load MoneyBrain life goals.", error);
+      return [];
+    }
+    if (saved === null) return [];
+
+    try {
+      var parsed = JSON.parse(saved);
+      var valid = Array.isArray(parsed) && parsed.every(function (goal) {
+        return goal && typeof goal.id === "string" && typeof goal.title === "string" &&
+          periods.some(function (period) { return period.years === goal.horizon; });
+      });
+      if (!valid) throw new Error("Saved life goals have an invalid format.");
+      return parsed;
+    } catch (error) {
+      showStorageError("Ignoring invalid saved MoneyBrain life goals.", error);
+      return [];
+    }
+  }
+
+  function saveGoals() {
+    try {
+      localStorage.setItem(goalsStorageKey, JSON.stringify(goals));
+    } catch (error) {
+      showStorageError("Unable to save MoneyBrain life goals.", error);
+    }
+  }
+
+  function goalForId(id) {
+    return goals.find(function (goal) { return goal.id === id; });
+  }
+
+  function periodLabel(years) {
+    var period = periods.find(function (item) { return item.years === String(years); });
+    return period ? period.label : years + " ปี";
+  }
+
+  function renderGoalPlanning() {
+    periods.forEach(function (period) {
+      var list = document.getElementById("goals-" + period.years);
+      list.replaceChildren();
+      var periodGoals = goals.filter(function (goal) { return goal.horizon === period.years; });
+
+      if (periodGoals.length === 0) {
+        var empty = document.createElement("p");
+        empty.className = "goal-empty";
+        empty.textContent = "เพิ่มภาพความสำเร็จที่อยากไปให้ถึง";
+        list.appendChild(empty);
+      }
+
+      periodGoals.forEach(function (goal) {
+        var item = document.createElement("div");
+        item.className = "goal-card";
+        var title = document.createElement("span");
+        title.textContent = goal.title;
+        var remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.type = "button";
+        remove.textContent = "ลบ";
+        remove.setAttribute("aria-label", "ลบเป้าหมาย: " + goal.title);
+        remove.addEventListener("click", function () {
+          goals = goals.filter(function (entry) { return entry.id !== goal.id; });
+          saveGoals();
+          renderGoalPlanning();
+        });
+        item.append(title, remove);
+        list.appendChild(item);
+      });
+    });
+
+    document.querySelectorAll(".goal-select").forEach(function (select) {
+      var selected = select.value;
+      select.replaceChildren();
+      var placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = goals.length ? "เลือกเป้าหมายที่การ์ดนี้จะช่วยให้สำเร็จ" : "เพิ่มเป้าหมายด้านบนก่อน";
+      select.appendChild(placeholder);
+      goals.forEach(function (goal) {
+        var option = document.createElement("option");
+        option.value = goal.id;
+        option.textContent = periodLabel(goal.horizon) + " · " + goal.title;
+        select.appendChild(option);
+      });
+      select.value = selected;
+    });
+
+    renderYearSummary();
+    document.querySelectorAll(".add-form").forEach(updatePreview);
+  }
+
+  function renderYearSummary() {
+    var container = document.getElementById("year-summary");
+    container.replaceChildren();
+    var yearGoals = goals.filter(function (goal) { return goal.horizon === "1"; });
+
+    if (yearGoals.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "summary-empty";
+      empty.textContent = "เพิ่มเป้าหมาย 1 ปีด้านบน แล้วเชื่อมการ์ดสิ่งที่จะทำและสิ่งที่จะงดเข้ากับเป้าหมายนั้น แผนปีนี้จะสรุปให้ที่นี่";
+      container.appendChild(empty);
+      return;
+    }
+
+    yearGoals.forEach(function (goal) {
+      var related = cards.filter(function (card) { return card.goalId === goal.id; });
+      var section = document.createElement("section");
+      section.className = "summary-goal";
+      var heading = document.createElement("h3");
+      heading.textContent = goal.title;
+      var columns = document.createElement("div");
+      columns.className = "summary-columns";
+
+      ["do", "dont"].forEach(function (lane) {
+        var group = document.createElement("div");
+        var label = document.createElement("h4");
+        label.textContent = lane === "do" ? "สิ่งที่ฉันทำ" : "สิ่งที่ฉันเลือกงด";
+        var list = document.createElement("ul");
+        var laneCards = related.filter(function (card) { return card.lane === lane; });
+        if (laneCards.length === 0) {
+          var emptyItem = document.createElement("li");
+          emptyItem.textContent = "ยังไม่มีรายการ";
+          list.appendChild(emptyItem);
+        } else {
+          laneCards.forEach(function (card) {
+            var item = document.createElement("li");
+            item.textContent = sentenceFor(card);
+            list.appendChild(item);
+          });
+        }
+        group.append(label, list);
+        columns.appendChild(group);
+      });
+
+      section.append(heading, columns);
+      container.appendChild(section);
+    });
+  }
+
+  function horizonText(horizon, lane) {
+    if (lane === "do") return horizon === "this-year" ? "ตลอดปีนี้" : "ต่อเนื่องเป็นเวลา 5 ปี";
+    return horizon === "this-year" ? "ภายในปีนี้" : "ภายใน 5 ปี";
+  }
+
+  function sentenceFor(card) {
+    if (card.goalText) {
+      var goal = "เพื่อไปให้ถึงเป้าหมาย “" + card.goalText + "” ใน " + periodLabel(card.horizon);
+      if (card.lane === "do") {
+        var routine = card.cadence === "daily" ? "ทุกวัน" : "ทุกสัปดาห์";
+        return "ฉัน" + card.title + " " + routine + " " + goal;
+      }
+      return "ฉันเลือกไม่" + card.title + " " + goal;
+    }
+    if (card.lane === "do") {
+      var cadence = card.cadence === "daily" ? "ทุกวัน" : "ทุกสัปดาห์";
+      return "ฉัน" + card.title + " " + cadence + " " + horizonText(card.horizon, card.lane);
+    }
+    return "ฉันเลือกไม่" + card.title + " เพื่อให้" + card.success + " " + horizonText(card.horizon, card.lane);
+  }
+
+  function updatePreview(form) {
+    var title = form.elements.decision.value.trim();
+    var goal = goalForId(form.elements.goal.value);
+    if (!goal) {
+      document.getElementById(form.dataset.lane + "-preview").textContent =
+        "เลือกเป้าหมายด้านบนก่อน เพื่อให้เห็นว่าสิ่งนี้จะพาคุณไปถึงอะไร";
+      return;
+    }
+    document.getElementById(form.dataset.lane + "-preview").textContent = sentenceFor({
+      lane: form.dataset.lane,
+      title: title || (form.dataset.lane === "do" ? "ออกกำลังกาย" : "ใช้มือถือก่อนนอน"),
+      cadence: form.dataset.lane === "do" ? form.elements.cadence.value : "",
+      goalText: goal.title,
+      horizon: goal.horizon
+    });
   }
 
   function render() {
@@ -204,30 +472,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         article.className = "decision-card";
         var content = document.createElement("div");
         content.className = "decision-text";
-        var title = document.createElement("div");
-        title.textContent = card.title;
-        content.appendChild(title);
-        if (lane === "dont") {
-          var success = document.createElement("span");
-          success.className = "decision-success";
-          success.textContent = "เพื่อ: " + card.success;
-          content.appendChild(success);
-        }
-        var badges = document.createElement("div");
-        badges.className = "badges";
-        var detail = document.createElement("span");
-        detail.className = "horizon";
-        detail.textContent = lane === "do" ?
-          (card.cadence === "daily" ? "ทุกวัน" : "ทุกสัปดาห์") :
-          (card.horizon === "this-year" ? "ปีนี้" : "5 ปี");
-        badges.appendChild(detail);
-        if (lane === "do") {
-          var horizon = document.createElement("span");
-          horizon.className = "horizon";
-          horizon.textContent = card.horizon === "this-year" ? "ปีนี้" : "5 ปี";
-          badges.appendChild(horizon);
-        }
-        content.appendChild(badges);
+        content.textContent = sentenceFor(card);
 
         var remove = document.createElement("button");
         remove.className = "remove-button";
@@ -244,7 +489,29 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         container.appendChild(article);
       });
     });
+    renderYearSummary();
   }
+
+  document.querySelectorAll(".goal-form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var input = form.elements.goal;
+      var title = input.value.trim();
+      if (!title) {
+        input.focus();
+        return;
+      }
+      goals.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+        title: title,
+        horizon: form.dataset.horizon
+      });
+      saveGoals();
+      form.reset();
+      renderGoalPlanning();
+      input.focus();
+    });
+  });
 
   document.querySelectorAll(".add-form").forEach(function (form) {
     form.addEventListener("submit", function (event) {
@@ -255,22 +522,35 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         titleInput.focus();
         return;
       }
+      var goal = goalForId(form.elements.goal.value);
+      if (!goal) {
+        form.elements.goal.focus();
+        return;
+      }
       cards.push({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2),
         title: title,
         lane: form.dataset.lane,
-        horizon: form.elements.horizon.value,
+        horizon: goal.horizon,
+        goalId: goal.id,
+        goalText: goal.title,
         cadence: form.dataset.lane === "do" ? form.elements.cadence.value : "",
-        success: form.dataset.lane === "dont" ? form.elements.success.value.trim() : ""
+        success: ""
       });
       saveCards();
       form.reset();
       render();
+      updatePreview(form);
       form.elements.decision.focus();
     });
+    form.addEventListener("input", function () { updatePreview(form); });
+    form.addEventListener("change", function () { updatePreview(form); });
+    updatePreview(form);
   });
 
   cards = loadCards();
+  goals = loadGoals();
+  renderGoalPlanning();
   render();
 })();
 </script>
