@@ -104,7 +104,12 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
 .lane-no .sentence-preview { background: var(--stop-soft); }
 .cards { display: grid; gap: 10px; }
 .decision-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+.decision-card.is-complete { border-color: var(--accent); background: var(--accent-soft); }
 .decision-text { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 15px; font-weight: 500; }
+.card-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.complete-toggle { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.complete-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.decision-card.is-complete .complete-toggle { color: var(--accent); font-weight: 600; }
 .remove-button { flex: 0 0 auto; border: 0; border-radius: 6px; padding: 4px 8px; background: transparent; color: var(--muted); font: 13px var(--font-body); cursor: pointer; }
 .remove-button:hover { background: var(--surface); color: var(--stop); }
 .empty { color: var(--muted); font-size: 13px; text-align: center; border: 1px dashed var(--line); border-radius: 9px; padding: 18px 12px; margin: 0; }
@@ -187,6 +192,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
     <div class="summary-goals" id="year-summary" aria-live="polite"></div>
   </section>
 
+  <p class="section-intro">เมื่อทำสำเร็จแล้ว ให้ติ๊ก “เสร็จแล้ว” บนการ์ด สถานะจะถูกบันทึกและนำไปแสดงในสรุปแผนปีนี้ โดยยังย้อนกลับมาแก้ไขได้</p>
   <div class="board">
     <section class="lane lane-yes" aria-labelledby="do-heading">
       <div class="lane-heading">
@@ -269,6 +275,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
       var parsed = JSON.parse(saved);
       var valid = Array.isArray(parsed) && parsed.every(function (card) {
         if (!card || typeof card.id !== "string" || typeof card.title !== "string") return false;
+        if (card.completed !== undefined && typeof card.completed !== "boolean") return false;
         if (typeof card.goalId === "string" && typeof card.goalText === "string") {
           return periods.some(function (period) { return period.years === card.horizon; }) &&
             (card.lane === "do" ? (card.cadence === "daily" || card.cadence === "weekly") : card.lane === "dont");
@@ -477,7 +484,7 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
         } else {
           laneCards.forEach(function (card) {
             var item = document.createElement("li");
-            item.textContent = sentenceFor(card);
+            item.textContent = (card.completed ? "✓ เสร็จแล้ว — " : "") + sentenceFor(card);
             list.appendChild(item);
           });
         }
@@ -531,9 +538,10 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
   function render() {
     ["do", "dont"].forEach(function (lane) {
       var laneCards = cards.filter(function (card) { return card.lane === lane; });
+      var completedCount = laneCards.filter(function (card) { return card.completed; }).length;
       var container = document.getElementById(lane + "-cards");
       var count = document.getElementById(lane + "-count");
-      count.textContent = laneCards.length + " การ์ด";
+      count.textContent = laneCards.length + " การ์ด" + (completedCount ? " · " + completedCount + " เสร็จแล้ว" : "");
       container.replaceChildren();
 
       if (laneCards.length === 0) {
@@ -546,10 +554,27 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
 
       laneCards.forEach(function (card) {
         var article = document.createElement("article");
-        article.className = "decision-card";
+        article.className = card.completed ? "decision-card is-complete" : "decision-card";
         var content = document.createElement("div");
         content.className = "decision-text";
         content.textContent = sentenceFor(card);
+
+        var actions = document.createElement("div");
+        actions.className = "card-actions";
+        var completeLabel = document.createElement("label");
+        completeLabel.className = "complete-toggle";
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(card.completed);
+        checkbox.setAttribute("aria-label", (card.completed ? "ยกเลิกสถานะเสร็จแล้ว: " : "ทำเครื่องหมายว่าเสร็จแล้ว: ") + card.title);
+        checkbox.addEventListener("change", function () {
+          card.completed = checkbox.checked;
+          saveCards();
+          render();
+        });
+        var completeText = document.createElement("span");
+        completeText.textContent = "เสร็จแล้ว";
+        completeLabel.append(checkbox, completeText);
 
         var remove = document.createElement("button");
         remove.className = "remove-button";
@@ -562,7 +587,8 @@ h1 { font: 700 clamp(28px, 5vw, 42px)/1.15 var(--font-display); margin: 0 0 10px
           render();
         });
 
-        article.append(content, remove);
+        actions.append(completeLabel, remove);
+        article.append(content, actions);
         container.appendChild(article);
       });
     });
